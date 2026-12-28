@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/elazarl/goproxy v1.9.5
-	github.com/elazarl/goproxy/ext v0.0.0-20260327201742-eeb2adb11cb5
+	github.com/elazarl/goproxy/ext v0.0.0-20261130174921-fd0c145cdd6e
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/gin-contrib/pprof v1.5.10
 	github.com/gin-contrib/zap v1.1.13
