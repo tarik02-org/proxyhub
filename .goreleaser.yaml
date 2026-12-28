@@ -117,7 +117,7 @@ release:
 
 kos:
   - id: proxyhub
-    base_image: mirror.gcr.io/library/alpine:3.21.2
+    base_image: mirror.gcr.io/library/alpine:3.25.1
     build: proxyhub
     repositories:
       - ghcr.io/tarik02-org/proxyhub/proxyhub
@@ -131,7 +131,7 @@ kos:
     bare: true
 
   - id: proxyclient
-    base_image: mirror.gcr.io/library/alpine:3.21.2
+    base_image: mirror.gcr.io/library/alpine:3.25.1
     build: proxyclient
     repositories:
       - ghcr.io/tarik02-org/proxyhub/proxyclient
@@ -145,7 +145,7 @@ kos:
     bare: true
 
   - id: proxynode
-    base_image: mirror.gcr.io/library/alpine:3.21.2
+    base_image: mirror.gcr.io/library/alpine:3.25.1
     build: proxynode
     repositories:
       - ghcr.io/tarik02-org/proxyhub/proxynode
