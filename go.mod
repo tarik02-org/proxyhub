@@ -10,7 +10,7 @@ require (
 	github.com/gin-contrib/zap v1.1.13
 	github.com/gin-gonic/gin v1.13.0
 	github.com/go-viper/mapstructure/v2 v2.6.0
-	github.com/gobwas/glob v0.2.3
+	github.com/gobwas/glob v1.1.0
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.5.3
 	github.com/hashicorp/yamux v0.1.2
