@@ -9,7 +9,7 @@ import (
 
 func StringToGlobHookFunc(separators ...rune) mapstructure.DecodeHookFunc {
 	return func(f reflect.Type, t reflect.Type, data any) (any, error) {
-		if t != reflect.TypeFor[glob.Glob]() {
+		if t != reflect.TypeFor[*glob.Pattern]() {
 			return data, nil
 		}
 		if d, ok := data.(string); ok {
