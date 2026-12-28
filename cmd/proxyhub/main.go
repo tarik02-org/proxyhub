@@ -185,22 +185,24 @@ func run(ctx context.Context, rootLog **zap.Logger) error {
 		rid := uuid.New().String()
 		log := log.With(zap.String("rid", rid))
 
+		unauthorized := gin.H{"error": "unauthorized"}
+
 		username, password, ok := c.Request.BasicAuth()
 		if !ok {
-			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "unauthorized"})
+			c.AbortWithStatusJSON(http.StatusUnauthorized, unauthorized)
 			log.Warn("unauthorized")
 			return
 		}
 
 		id, proxyCfg, ok := config.FindProxyConfigByUsername(username)
 		if !ok {
-			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "unauthorized"})
+			c.AbortWithStatusJSON(http.StatusUnauthorized, unauthorized)
 			log.Warn("invalid username")
 			return
 		}
 
 		if password != proxyCfg.Password {
-			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "unauthorized"})
+			c.AbortWithStatusJSON(http.StatusUnauthorized, unauthorized)
 			log.Warn("invalid password")
 			return
 		}
@@ -228,9 +230,10 @@ func run(ctx context.Context, rootLog **zap.Logger) error {
 		}
 
 		info := api.Proxy{
-			ID:      id,
-			Version: clientVersion,
-			Started: time.Now().Unix(),
+			ID:       id,
+			Version:  clientVersion,
+			Started:  time.Now().Unix(),
+			ClientIP: c.ClientIP(),
 		}
 
 		proxy, err := proxyhub.NewProxy(ctx, id, session, func(proxy *proxyhub.Proxy) (proxyhub.ProxyHandler, error) {
@@ -548,8 +551,8 @@ func run(ctx context.Context, rootLog **zap.Logger) error {
 			return
 		case <-s:
 			log.Info("got interrupt signal, shutting down gracefully with 60 seconds timeout")
-		case <-errCh:
-			log.Info("got error, shutting down gracefully with 60 seconds timeout")
+		case err := <-errCh:
+			log.Info("got error, shutting down gracefully with 60 seconds timeout", zap.Error(err))
 		}
 
 		log.Info("next interrupt signal will force shutdown")

@@ -12,6 +12,6 @@ type Config struct {
 	Username string
 	Password string
 
-	EgressWhitelist       []glob.Glob
+	EgressWhitelist       []*glob.Pattern
 	EgressWhitelistString []string `mapstructure:"egressWhitelist"`
 }

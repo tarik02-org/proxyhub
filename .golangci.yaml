@@ -18,6 +18,10 @@ linters:
     - tparallel
     - unparam
     - whitespace
+  settings:
+    goconst:
+      # Short keys such as "error" and "status" read better as they are
+      min-len: 8
   exclusions:
     generated: lax
     presets:
