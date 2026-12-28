@@ -20,6 +20,28 @@
     },
     {
       "customType": "regex",
+      "description": "Plugins that semantic-release-action installs",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "\\s(?<depName>@semantic-release/[a-z-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s"
+      ],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "description": "Base images of the containers that goreleaser builds",
+      "managerFilePatterns": [
+        "/^\\.goreleaser\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "base_image: (?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": [
         "/^go\\.mod$/"
       ],
@@ -30,6 +52,83 @@
       "datasourceTemplate": "golang-version",
       "depNameTemplate": "go",
       "packageNameTemplate": "go"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Released on its own as cmd/protoc-gen-go-grpc/v*, not with the versions of grpc-go",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchDepNames": [
+        "protoc-gen-go-grpc"
+      ],
+      "overrideDatasource": "github-tags",
+      "overridePackageName": "grpc/grpc-go",
+      "extractVersion": "^cmd/protoc-gen-go-grpc/v(?<version>.+)$"
+    },
+    {
+      "description": "One PR, as updates of neighboring lines in go.mod conflict",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "go modules"
+    },
+    {
+      "description": "On its own, as it may need a goproxy that is not released yet, and go mod tidy fails until then",
+      "matchPackageNames": [
+        "github.com/elazarl/goproxy/ext"
+      ],
+      "groupName": null
+    },
+    {
+      "description": "One PR, as updates of neighboring lines in .mise.toml conflict",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchDepNames": [
+        "!go"
+      ],
+      "groupName": "mise tools"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "action"
+      ],
+      "groupName": "github actions"
+    },
+    {
+      "description": "The action, semantic-release and its plugins have to fit together",
+      "matchPackageNames": [
+        "cycjimmy/semantic-release-action",
+        "semantic-release",
+        "semantic-release/semantic-release",
+        "@semantic-release/**"
+      ],
+      "groupName": "semantic-release"
+    },
+    {
+      "description": "Version 26 needs Node 26, and semantic-release-action runs on Node 24",
+      "matchPackageNames": [
+        "semantic-release",
+        "semantic-release/semantic-release"
+      ],
+      "allowedVersions": "<26"
+    },
+    {
+      "description": "Version 8 needs Node 26, and semantic-release-action runs on Node 24",
+      "matchPackageNames": [
+        "@semantic-release/exec"
+      ],
+      "allowedVersions": "<8"
     }
   ]
 }
