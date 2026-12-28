@@ -125,14 +125,14 @@ func newTestBridgePair(halfCloseOnClose bool) (*testBridgeConn, *testBridgeConn)
 	br, bw := io.Pipe()
 
 	return &testBridgeConn{
-			r:                ar,
-			w:                bw,
-			halfCloseOnClose: halfCloseOnClose,
-		}, &testBridgeConn{
-			r:                br,
-			w:                aw,
-			halfCloseOnClose: halfCloseOnClose,
-		}
+		r:                ar,
+		w:                bw,
+		halfCloseOnClose: halfCloseOnClose,
+	}, &testBridgeConn{
+		r:                br,
+		w:                aw,
+		halfCloseOnClose: halfCloseOnClose,
+	}
 }
 
 func (c *testBridgeConn) Read(p []byte) (int, error) {

@@ -12,6 +12,8 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+var serviceUnavailable = gin.H{"error": "service unavailable"}
+
 var ErrShutdown = errors.New("shutdown")
 
 const (
@@ -275,7 +277,7 @@ func (e *Manager[T]) ServeSnapshot(c *gin.Context) {
 			c.Abort()
 			return
 		}
-		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "service unavailable"})
+		c.JSON(http.StatusServiceUnavailable, serviceUnavailable)
 		return
 	}
 
@@ -289,14 +291,14 @@ func (e *Manager[T]) ServeSnapshot(c *gin.Context) {
 
 	case <-e.shutdownCh:
 		unsubscribe()
-		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "service unavailable"})
+		c.JSON(http.StatusServiceUnavailable, serviceUnavailable)
 		return
 
 	case snapshot, ok = <-clientChan:
 	}
 	unsubscribe()
 	if !ok {
-		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "service unavailable"})
+		c.JSON(http.StatusServiceUnavailable, serviceUnavailable)
 		return
 	}
 
