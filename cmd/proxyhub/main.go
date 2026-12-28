@@ -116,9 +116,7 @@ func run(ctx context.Context, rootLog **zap.Logger) error {
 
 	proxyEvents := entevents.New[api.Proxy](ctx)
 
-	tokenAuth := bearertoken.Middleware(func(s string, ctx *gin.Context) bool {
-		return config.FindAPIToken(s)
-	})
+	tokenAuth := apiTokenAuth(config.FindAPIToken)
 
 	hub := proxyhub.New(ctx)
 	hub.ValidateAPIToken = config.FindAPIToken
