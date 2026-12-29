@@ -78,4 +78,14 @@ func (p *WSStream) Close() error {
 	)
 }
 
+func IsDisconnect(err error) bool {
+	return websocket.IsCloseError(
+		err,
+		websocket.CloseNormalClosure,
+		websocket.CloseGoingAway,
+		websocket.CloseNoStatusReceived,
+		websocket.CloseAbnormalClosure,
+	)
+}
+
 var _ io.ReadWriteCloser = (*WSStream)(nil)

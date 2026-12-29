@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"sync"
+	"time"
 
 	"github.com/elazarl/goproxy"
 	"github.com/elazarl/goproxy/ext/auth"
@@ -250,6 +251,7 @@ func (p *Proxyhub) handleProxy(req *http.Request, c *goproxy.ProxyCtx) (*http.Re
 			DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
 				return proxy.DialContext(ctx, network, addr)
 			},
+			IdleConnTimeout: time.Second,
 		}
 
 		outReq := req.Clone(req.Context())

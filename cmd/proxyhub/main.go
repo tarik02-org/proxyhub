@@ -347,10 +347,10 @@ func run(ctx context.Context, rootLog **zap.Logger) error {
 			return
 		}
 
-		wsstream := wsstream.New(conn)
+		ws := wsstream.New(conn)
 		yamuxConfig := yamux.DefaultConfig()
 		logging.ConfigureYamuxLogger(yamuxConfig, log)
-		session, err := yamux.Client(wsstream, yamuxConfig)
+		session, err := yamux.Client(ws, yamuxConfig)
 		if err != nil {
 			log.Warn("yamux client failed", zap.Error(err))
 			return
@@ -363,7 +363,7 @@ func run(ctx context.Context, rootLog **zap.Logger) error {
 		for {
 			stream, err := session.AcceptStreamWithContext(ctx)
 			if err != nil {
-				if errors.Is(err, context.Canceled) || errors.Is(err, proxyhub.ErrShutdown) {
+				if errors.Is(err, context.Canceled) || errors.Is(err, proxyhub.ErrShutdown) || wsstream.IsDisconnect(err) {
 					log.Debug("session closed or shutdown", zap.Error(err))
 					return
 				}

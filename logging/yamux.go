@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"github.com/hashicorp/yamux"
+	"github.com/tarik02/proxyhub/wsstream"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
@@ -53,6 +54,12 @@ func (l *YamuxLogger) Print(v ...any) {
 
 func (l *YamuxLogger) Printf(format string, v ...any) {
 	logFormat, level := l.processMessage(format)
+
+	for _, arg := range v {
+		if err, ok := arg.(error); ok && wsstream.IsDisconnect(err) {
+			level = zap.DebugLevel
+		}
+	}
 
 	l.Logger.Sugar().Logf(level, logFormat, v...)
 }
